@@ -333,15 +333,26 @@ with tabs[1]:
     state_colors = {"Leading": "#059669", "Level": "#3b82f6", "Trailing": "#ef4444"}
     data_by_state = [pf_sub[pf_sub["score_state"] == s]["rally_length"].dropna().values
                      for s in state_order]
-    bp = ax.boxplot(
-        data_by_state,
-        labels=state_order,
-        patch_artist=True,
-        medianprops={"color": "#fbbf24", "linewidth": 2.5},
-        whiskerprops={"color": "#94a3b8"},
-        capprops={"color": "#94a3b8"},
-        flierprops={"marker": "o", "markerfacecolor": "#475569", "markersize": 3, "alpha": 0.5},
-    )
+    try:
+        bp = ax.boxplot(
+            data_by_state,
+            tick_labels=state_order,
+            patch_artist=True,
+            medianprops={"color": "#fbbf24", "linewidth": 2.5},
+            whiskerprops={"color": "#94a3b8"},
+            capprops={"color": "#94a3b8"},
+            flierprops={"marker": "o", "markerfacecolor": "#475569", "markersize": 3, "alpha": 0.5},
+        )
+    except TypeError:
+        bp = ax.boxplot(
+            data_by_state,
+            labels=state_order,
+            patch_artist=True,
+            medianprops={"color": "#fbbf24", "linewidth": 2.5},
+            whiskerprops={"color": "#94a3b8"},
+            capprops={"color": "#94a3b8"},
+            flierprops={"marker": "o", "markerfacecolor": "#475569", "markersize": 3, "alpha": 0.5},
+        )
     for patch, state in zip(bp["boxes"], state_order):
         patch.set_facecolor(state_colors[state])
         patch.set_alpha(0.7)
